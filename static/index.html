@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solitaire — Coffee Friends 55</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="felt">
+    <main class="app-shell">
+      <header class="top-bar">
+        <div class="title-block">
+          <h1>Solitaire</h1>
+          <p class="subtitle">Coffee Friends 55 · Ad-Free · Tap to Move</p>
+        </div>
+        <div class="controls-bar">
+          <div class="control-group">
+            <label for="drawModeSelect" class="muted">Deal:</label>
+            <select id="drawModeSelect">
+              <option value="1">Draw 1</option>
+              <option value="3">Draw 3</option>
+            </select>
+          </div>
+          <button id="undoBtn" class="btn btn-secondary" type="button">Undo</button>
+          <button id="hintBtn" class="btn btn-secondary" type="button">Hint</button>
+          <button id="newDealBtn" class="btn btn-primary" type="button">New Deal</button>
+        </div>
+      </header>
+
+      <section class="status-banner" aria-live="polite">
+        <div class="status-main">
+          <span id="statusBadge" class="badge badge-active">Ready</span>
+          <span id="statusMessage">Tap a card to select, then tap a destination.</span>
+        </div>
+        <div class="status-meta">
+          <span id="movesCounter" class="muted">Moves: 0</span>
+        </div>
+      </section>
+
+      <section class="top-board" aria-label="Stock, Waste, and Foundations">
+        <div class="stock-waste-group">
+          <div class="pile-slot">
+            <div class="pile-label">Stock</div>
+            <div id="stockArea" class="pile-box"></div>
+          </div>
+          <div class="pile-slot">
+            <div class="pile-label">Waste</div>
+            <div id="wasteArea" class="pile-box"></div>
+          </div>
+        </div>
+        <div id="foundationsRow" class="foundations-row"></div>
+      </section>
+
+      <section id="tableauRow" class="tableau-row" aria-label="Tableau Columns"></section>
+    </main>
+  </div>
+  <script src="/game.js"></script>
+</body>
+</html>

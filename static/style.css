@@ -1,0 +1,298 @@
+:root {
+  /* ── THE COFFEE FRIENDS 55 PALETTE — taken from Salt & Pepper, verbatim ────
+     Rod, 2026-12-17: "Salt and pepper was designed using Coffee Friends 55
+     primary colors, which there are four of, and then additional ones as we
+     needed them… Look at the cards in salt and pepper. I'm gonna be exactly
+     those same card look."
+
+     So these are NOT this game's colours. They are the company's, and both games
+     must agree. If a colour needs to change, it changes in BOTH.
+
+       felt   #0f2c80   deep blue — the table
+       panel  #0b2268   navy     — panels and trays
+       gold   #f4b942   gold     — accents
+       green  #58d68d   green    — used sparingly, never as a background
+
+     ⚠️ THE PREVIOUS VERSION OF THIS FILE HAD A GREEN FELT (#1d3b2a, #24523a).
+     Rod: "We will not be using the green background." Do not bring it back. */
+  --felt: #0f2c80;
+  --panel: #0b2268;
+  --gold: #f4b942;
+  --green: #58d68d;
+  --text: #f5f7f6;
+  --muted: #c2d1c8;
+  --card-red: #c62828;
+  --card-black: #1a1a1a;
+
+  --border-subtle: rgba(255, 255, 255, 0.18);
+  --card-ivory: #faf7f0;
+  --card-border: #c9c2b2;
+  /* Salt & Pepper's card size, matched exactly — 112 x 158. Rod: "I'm gonna be
+     exactly those same card look." A smaller card also made the wordmark on the
+     back unreadable, so matching the size fixes both. */
+  --card-w: 112px;
+  --card-h: 158px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--text);
+  background: var(--felt);
+  min-height: 100vh;
+}
+
+.felt {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  /* The same lit-table gradient as Salt & Pepper: light at the top, deepening
+     downward. A flat fill looks like a web page; this looks like a surface. */
+  background:
+    radial-gradient(ellipse 120% 85% at 50% -10%, rgba(255, 255, 255, 0.10), transparent 62%),
+    linear-gradient(175deg, #16399c 0%, var(--felt) 45%, var(--panel) 100%);
+}
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 14px;
+  gap: 14px;
+}
+
+.top-bar, .status-banner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background: var(--panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 12px 16px;
+}
+
+.title-block { display: flex; flex-direction: column; gap: 2px; }
+.title-block h1 { margin: 0; font-size: 1.5rem; }
+.subtitle, .muted { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+.controls-bar, .control-group, .status-main, .status-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+select, .btn {
+  min-height: 44px;
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 9px 14px;
+  border-radius: 9px;
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+}
+
+select { background: #16399c; color: var(--text); }
+.btn-primary { background: var(--gold); color: #1c221f; border-color: var(--gold); }
+.btn-secondary { background: var(--panel); color: var(--text); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.badge { padding: 5px 11px; border-radius: 999px; font-size: 0.85rem; font-weight: 800; }
+/* Gold on dark. #1c221f is the near-black text colour Salt & Pepper uses on gold. */
+.badge-active { background: var(--gold); color: #1c221f; }
+
+.top-board {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.stock-waste-group, .foundations-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.pile-slot { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.pile-label {
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+.pile-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--card-w);
+  height: var(--card-h);
+  border-radius: 10px;
+  border: 2px dashed rgba(255, 255, 255, 0.24);
+  background: rgba(0, 0, 0, 0.16);
+  cursor: pointer;
+}
+
+.pile-box.drop-target, .tableau-col.drop-target {
+  border-style: solid;
+  border-color: var(--gold);
+  background: rgba(244, 185, 66, 0.14);
+}
+
+.tableau-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex: 1;
+}
+
+.tableau-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1 1 130px;
+  min-width: 110px;
+  min-height: 280px;
+  padding: 8px 6px 16px;
+  border-radius: 12px;
+  border: 2px dashed rgba(255, 255, 255, 0.14);
+  background: rgba(0, 0, 0, 0.12);
+  cursor: pointer;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: var(--card-w);
+  height: var(--card-h);
+  padding: 7px 8px;
+  border-radius: 10px;
+  border: 2px solid var(--card-border);
+  background: linear-gradient(165deg, #ffffff 0%, var(--card-ivory) 65%, #efe9da 100%);
+  color: var(--card-black);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.38);
+  user-select: none;
+  flex: 0 0 auto;
+}
+
+.card.red { color: var(--card-red); }
+/* Salt & Pepper has no card back — its cards are always face-up. This one is
+   invented, so it uses the brand: navy stock with a gold diamond lattice, taking
+   the two colours Salt & Pepper uses for panels and accents.
+   ⚠️ The previous back was GREEN (#244c37 / #1b3a29). Rod: "We will not be using
+   the green background." Do not bring it back. */
+.card.face-down {
+  background-color: var(--panel);
+  background-image:
+    repeating-linear-gradient(45deg, rgba(244, 185, 66, 0.22) 0 6px, transparent 6px 12px),
+    repeating-linear-gradient(-45deg, rgba(244, 185, 66, 0.22) 0 6px, transparent 6px 12px);
+  border-color: var(--gold);
+  color: var(--gold);
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+}
+
+/* The wordmark on the card back: three centred lines in gold.
+   CENTRED, as Rod asked — "Leave the coffee friends fifty five centered. It is
+   not gonna show on fan cards. That's fine."
+   A fanned card shows only its top edge, exactly as a real deck does. The
+   wordmark is centred, so a fanned card shows just a hint of it; the stock pile,
+   where the whole card is visible, shows it properly. That is correct behaviour,
+   not a bug. Do not "fix" it by moving the text. */
+.card-back-mark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  line-height: 1.05;
+  text-align: center;
+  pointer-events: none;
+}
+
+.card-back-mark span {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--gold);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+
+/* "55" reads as the end of the wordmark, so it sits a touch larger. */
+.card-back-mark span:last-child {
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+}
+
+/* The stock count, as a small badge in the corner of the top card. It was the
+   headline before, which buried the wordmark. */
+.stock-count {
+  position: absolute;
+  top: 5px;
+  right: 6px;
+  background: var(--gold);
+  color: #1c221f;
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1;
+  padding: 3px 6px;
+  border-radius: 999px;
+}
+
+.card-top, .card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.card-rank { font-size: 1.45rem; }
+.card-suit-small { font-size: 1.25rem; }
+.card-center { display: flex; align-items: center; justify-content: center; font-size: 2.5rem; line-height: 1; }
+.card-bottom { transform: rotate(180deg); }
+
+.card.selected {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px var(--gold), 0 10px 18px rgba(0, 0, 0, 0.5);
+  transform: translateY(-6px);
+}
+
+.card.hinted {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px var(--green), 0 8px 16px rgba(0, 0, 0, 0.45);
+}
+
+.tableau-stack { display: flex; flex-direction: column; align-items: center; width: 100%; }
+.tableau-stack .card + .card { margin-top: -90px; }
+
+@media (max-width: 640px) {
+  /* Smaller cards for a phone, but not so small that the wordmark on the back
+     disappears. 84 x 118 keeps three lines of gold text legible. */
+  :root { --card-w: 84px; --card-h: 118px; }
+  .card-rank { font-size: 1.2rem; }
+  .card-suit-small { font-size: 1rem; }
+  .card-center { font-size: 2rem; }
+  .card-back-mark span { font-size: 0.72rem; }
+  .card-back-mark span:last-child { font-size: 0.84rem; }
+  .tableau-col { flex: 1 1 82px; min-width: 78px; padding: 6px 4px 12px; }
+  .tableau-stack .card + .card { margin-top: -72px; }
+}
